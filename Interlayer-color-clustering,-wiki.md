@@ -1,0 +1,46 @@
+## Adding a new parameter to the GUI
+
+To add a few variables to the PrusaSlicer GUI you have to modify the following files:
+
+- slic3r/GUI/Tab.cpp
+- libslic3r/PrusaConfig.hpp
+- libslic3r/PrintConfig.cpp
+- libslic3r/Preset.cpp
+
+----
+
+Example:
+
+#### Tab.cpp
+```
+page = add_options_page(L("Tool Clustering"), "atc_tool_clustering.png"); // ../PrusaSlicer/resources/icons
+    optgroup = page->new_optgroup(L("General parameters (experimental)"));
+    optgroup->append_single_option_line("atc_enable_tool_clustering");
+```
+
+#### PrusaConfig.hpp
+```
+PRINT_CONFIG_CLASS_DEFINE(
+    PrintObjectConfig,
+    ((ConfigOptionBool,                atc_enable_tool_clustering))
+```
+
+#### PrintConfig.cpp
+```
+// enable ATC tool clustering: bool checkbox
+def = this->add("atc_enable_tool_clustering", coBool);
+def->label = L("Enable tool clustering");
+def->tooltip = L("This feature will enable the experimental ATC color layer batching algorithm.");
+def->mode = comExpert;
+def->set_default_value(new ConfigOptionBool(true));
+```
+
+#### Preset.cpp
+```
+static std::vector<std::string> s_Preset_print_options {..., "atc_enable_tool_clustering", ... }
+```
+
+---
+![Screenshot 2023-03-07 182500](https://user-images.githubusercontent.com/35607411/223578318-789b0e47-618e-4cc1-9ec2-a93238c923f3.png)
+
+
