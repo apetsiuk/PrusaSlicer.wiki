@@ -1,6 +1,9 @@
 ## Adding a new parameter to the GUI
 
+commit [1641b2b](https://github.com/apetsiuk/PrusaSlicer/commit/1641b2b8140efaa7dff98d8da21de822fbb8d286)
+
 ![Screenshot 2023-03-07 182500](https://user-images.githubusercontent.com/35607411/223578318-789b0e47-618e-4cc1-9ec2-a93238c923f3.png)
+
 
 To add a few variables to the PrusaSlicer GUI you have to modify the following files:
 
