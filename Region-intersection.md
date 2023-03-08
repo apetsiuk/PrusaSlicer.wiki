@@ -4,3 +4,9 @@ Fractal dimension **D = log(N)/log(r)**
 
 - [Coastline paradox](https://en.wikipedia.org/wiki/Coastline_paradox)
 - [Fractal Dimension](https://fractalfoundation.org/OFC/OFC-10-4.html)
+
+## Implementation
+
+```
+double critical_intersection = this->m_objects[0]->m_config.atc_critical_intersection_area;
+```
