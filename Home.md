@@ -1,4 +1,4 @@
-## Adding new parameters to the GUI
+# Adding new parameters to the GUI
 
 commits [```1641b2b```](https://github.com/apetsiuk/PrusaSlicer/commit/1641b2b8140efaa7dff98d8da21de822fbb8d286), [```72a5d34```](https://github.com/apetsiuk/PrusaSlicer/commit/72a5d34cf1d8713db8811788fb29e4dab21207b5)
 
