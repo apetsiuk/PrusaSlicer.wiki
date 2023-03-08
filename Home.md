@@ -1,4 +1,4 @@
-## Adding a new parameter to the GUI
+## Adding new parameters to the GUI
 
 commits [```1641b2b```](https://github.com/apetsiuk/PrusaSlicer/commit/1641b2b8140efaa7dff98d8da21de822fbb8d286), [```72a5d34```](https://github.com/apetsiuk/PrusaSlicer/commit/72a5d34cf1d8713db8811788fb29e4dab21207b5)
 
@@ -50,13 +50,13 @@ static std::vector<std::string> s_Preset_print_options {..., "atc_enable_tool_cl
 
 ## Accessing new variables in code
 
+![Screenshot 2023-03-08 155706](https://user-images.githubusercontent.com/35607411/223848196-28121f0f-97fa-4aa3-b319-d88bf26970b0.png)
+
 ```
 m_print_config.option<ConfigOptionBool>("atc_enable_tool_clustering")->value = true;
 
 if (m_print_config.option<ConfigOptionBool>("atc_enable_tool_clustering")->value) {...}
 ```
-
-
 
 
 
