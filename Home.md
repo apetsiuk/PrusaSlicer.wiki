@@ -14,7 +14,7 @@ To add a few variables to the PrusaSlicer GUI you have to modify the following f
 
 ----
 
-### Example:
+## Example:
 ![Screenshot 2023-03-07 182500](https://user-images.githubusercontent.com/35607411/223578318-789b0e47-618e-4cc1-9ec2-a93238c923f3.png)
 
 **Tab.cpp**
