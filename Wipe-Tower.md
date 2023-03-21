@@ -1,3 +1,6 @@
+
+![Screenshot 2023-03-21 012105](https://user-images.githubusercontent.com/35607411/226524955-1cd11992-1812-4523-a624-52f1400f19e4.png)
+
 **Main process**
 
 ```
@@ -95,5 +98,21 @@ void Print::_make_wipe_tower()
 
     m_wipe_tower_data.used_filament = wipe_tower.get_used_filament();
     m_wipe_tower_data.number_of_toolchanges = wipe_tower.get_number_of_toolchanges();
+}
+```
+
+
+**wipe_tower.generate(m_wipe_tower_data.tool_changes);**
+
+```
+// Processes vector m_plan and calls respective functions to generate G-code for the wipe tower
+// Resulting ToolChangeResults are appended into vector "result"
+void WipeTower::generate(std::vector<std::vector<WipeTower::ToolChangeResult>> &result)
+{
+...
+std::vector<WipeTower::ToolChangeResult> layer_result;
+
+result.emplace_back(std::move(layer_result));
+...
 }
 ```
