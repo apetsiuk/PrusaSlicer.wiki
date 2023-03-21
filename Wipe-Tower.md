@@ -116,3 +116,88 @@ result.emplace_back(std::move(layer_result));
 ...
 }
 ```
+
+### Inserting gcode from WipeTower::ToolChangeResult.gcode
+
+```
+// PrusaSlicer.cpp
+print->process();
+
+if (printer_technology == ptFFF) {
+    if (m_print_config.option<ConfigOptionBool>("atc_enable_tool_clustering")->value == true) {
+        print->layer_batch_labeling();
+        fff_print.get_ATC_printing_map().display(fff_print.get_ATC_printing_map().gethead());
+        outfile = fff_print.export_batched_gcode(outfile, nullptr, nullptr);
+        outfile_final = fff_print.print_statistics().finalize_output_path(outfile);
+     } else {
+        outfile = fff_print.export_gcode(outfile, nullptr, nullptr);
+        outfile_final = fff_print.print_statistics().finalize_output_path(outfile);
+     }
+}
+```
+
+**Batched**
+```
+std::string Print::export_batched_gcode(...)
+{
+    std::string path = this->output_filepath(path_template);
+    std::unique_ptr<GCode> gcode(new GCode);
+    gcode->do_batched_export(this, path.c_str(), result, thumbnail_cb);
+    return path.c_str();
+}
+
+// gcode->do_batched_export(this, path.c_str(), result, thumbnail_cb);
+this->_do_batched_export(*print, file, thumbnail_cb);
+
+
+// Add each of the object's layers separately. Do all objects for each layer.
+this->process_sequential_batched_layers(print, tool_ordering, collect_layers_to_print(object), *print_object_instance_sequential_active - object.instances().data(), file);
+// Print all objects with the same print_z together. Sort layers by Z.
+this->process_layers(print, tool_ordering, print_object_instances_ordering, layers_to_print, file);
+
+```
+**Regular**
+```
+std::string Print::export_gcode(...)
+{
+    std::string path = this->output_filepath(path_template);
+    std::unique_ptr<GCode> gcode(new GCode);
+    gcode->do_export(this, path.c_str(), result, thumbnail_cb);
+    return path.c_str();
+}
+
+//gcode->do_export(this, path.c_str(), result, thumbnail_cb);
+this->_do_export(*print, file, thumbnail_cb);
+
+// Add each of the object's layers separately. Do all objects for each layer.
+this->process_layers(print, tool_ordering, collect_layers_to_print(object), *print_object_instance_sequential_active - object.instances().data(), file);
+// Print all objects with the same print_z together. Sort layers by Z.
+this->process_layers(print, tool_ordering, print_object_instances_ordering, layers_to_print, file);
+```
+
+### Wipe tower does not work for sequential prints
+
+```
+// non-sequential mode: Sort layers by Z.
+// All extrusion moves with the same top layer height are extruded uninterrupted.
+std::vector<std::pair<coordf_t, std::vector<LayerToPrint>>> layers_to_print = collect_layers_to_print(print);
+// Prusa Multi-Material wipe tower.
+if (has_wipe_tower && ! layers_to_print.empty()) {
+    m_wipe_tower.reset(new WipeTowerIntegration(print.config(), *print.wipe_tower_data().priming.get(), print.wipe_tower_data().tool_changes, 
+    *print.wipe_tower_data().final_purge.get()));
+    file.write(m_writer.travel_to_z(first_layer_height + m_config.z_offset.value, "Move to the first layer height"));
+    if (print.config().single_extruder_multi_material_priming) {
+        file.write(m_wipe_tower->prime(*this));
+        // Verify, whether the print overaps the priming extrusions.
+        {...}
+            }
+            print.throw_if_canceled();
+     }
+     // Process all layers of all objects (non-sequential mode) with a parallel pipeline:
+     // Generate G-code, run the filters (vase mode, cooling buffer), run the G-code analyser
+     // and export G-code into file.
+     this->process_layers(print, tool_ordering, print_object_instances_ordering, layers_to_print, file);
+     if (m_wipe_tower)
+     // Purge the extruder, pull out the active filament.
+     file.write(m_wipe_tower->finalize(*this));
+    }
