@@ -183,8 +183,8 @@ this->process_layers(print, tool_ordering, print_object_instances_ordering, laye
 std::vector<std::pair<coordf_t, std::vector<LayerToPrint>>> layers_to_print = collect_layers_to_print(print);
 // Prusa Multi-Material wipe tower.
 if (has_wipe_tower && ! layers_to_print.empty()) {
-    m_wipe_tower.reset(new WipeTowerIntegration(print.config(), *print.wipe_tower_data().priming.get(), print.wipe_tower_data().tool_changes, 
-    *print.wipe_tower_data().final_purge.get()));
+    m_wipe_tower.reset(new WipeTowerIntegration(print.config(), *print.wipe_tower_data().priming.get(), 
+        print.wipe_tower_data().tool_changes, *print.wipe_tower_data().final_purge.get()));
     file.write(m_writer.travel_to_z(first_layer_height + m_config.z_offset.value, "Move to the first layer height"));
     if (print.config().single_extruder_multi_material_priming) {
         file.write(m_wipe_tower->prime(*this));
@@ -201,3 +201,29 @@ if (has_wipe_tower && ! layers_to_print.empty()) {
      // Purge the extruder, pull out the active filament.
      file.write(m_wipe_tower->finalize(*this));
     }
+```
+
+
+```
+//GCode.cpp
+void GCode::process_layers(
+    const Print                                                         &print,
+    const ToolOrdering                                                  &tool_ordering,
+    const std::vector<const PrintInstance*>                             &print_object_instances_ordering,
+    const std::vector<std::pair<coordf_t, std::vector<LayerToPrint>>>   &layers_to_print,
+    GCodeOutputStream                                                   &output_stream)
+{
+    size_t layer_to_print_idx = 0;
+    const auto generator = tbb::make_filter<void, GCode::LayerResult>(slic3r_tbb_filtermode::serial_in_order,
+        [this, &print, &tool_ordering, &print_object_instances_ordering, &layers_to_print, &layer_to_print_idx](tbb::flow_control& fc) -> 
+        GCode::LayerResult {
+            const std::pair<coordf_t, std::vector<LayerToPrint>>& layer = layers_to_print[layer_to_print_idx++];
+            const LayerTools& layer_tools = tool_ordering.tools_for_layer(layer.first);
+            if (m_wipe_tower && layer_tools.has_wipe_tower)
+                m_wipe_tower->next_layer();
+            return this->process_layer(print, layer.second, layer_tools, &layer == &layers_to_print.back(), 
+                &print_object_instances_ordering, size_t(-1));
+        });
+...
+}
+```
