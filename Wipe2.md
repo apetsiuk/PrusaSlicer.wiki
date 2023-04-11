@@ -43,4 +43,27 @@ GCode.hpp
 
 **class WipeTowerIntegration**
 
+---
+
+```
+WipeTower atc_wipe_tower(fff_print.m_config, wipe_volumes, fff_print.m_wipe_tower_data.tool_ordering.first_extruder());
+
+// Set the extruder & material properties at the wipe tower object.
+for (size_t i = 0; i < number_of_extruders; ++i)
+    atc_wipe_tower.set_extruder(i, fff_print.m_config);
+
+// print_z, wipe_tower_layer_height, current_extruder_id, extruder_id, volume_to_wipe
+atc_wipe_tower.plan_toolchange(0.2, 0.2, 1, 2, 15.0);
+
+atc_wipe_tower_data.tool_changes.reserve(fff_print.m_wipe_tower_data.tool_ordering.layer_tools().size());
+atc_wipe_tower.generate(atc_wipe_tower_data.tool_changes);
+
+```
+
+![image](https://user-images.githubusercontent.com/35607411/231237688-3452d0de-ab64-4480-a8a3-b1f1a3ed44aa.png)
+
+
+
+
+
 
