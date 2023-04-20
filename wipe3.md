@@ -20,9 +20,7 @@ gfile.write(my_result.gcode);
 
 After wipe tower generation the gcode is stored in:
 - **fff_print.m_wipe_tower_data.tool_changes[...][...].gcode** and in 
-- **gcode.m_wipe_tower.m_tool_changes[...][...].gcode**
-
-Both structures are the same.
+- **gcode.m_wipe_tower.m_tool_changes[...][...].gcode**. Both structures are the same.
 
 Function gcode->m_wipe_tower->next_layer()
 
