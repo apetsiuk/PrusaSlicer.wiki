@@ -24,4 +24,6 @@ After wipe tower generation the gcode is stored in:
 
 Function gcode->m_wipe_tower->next_layer()
 
+---
+
 ** Just to keep in mind: gfile.write(gcode->m_writer.travel_to_z(first_layer_height + gcode->m_config.z_offset.value, "Move to the first layer height"));
