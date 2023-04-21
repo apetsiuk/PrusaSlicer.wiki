@@ -28,6 +28,14 @@ Function gcode->m_wipe_tower->next_layer()
 void next_layer() { ++ m_layer_idx; m_tool_change_idx = 0; }
 ```
 
+**Non-sequential mode:**
+- gcode->atc_process_layer(fff_print,layer.second, layer_tools, &layer == &layers_to_print.back(), &print_object_instances_ordering, print_region_idx, size_t(-1));
+
+**Sequential mode:**
+- gcode->AP_process_layer(fff_print, { std::move(layer) }, fff_print.m_tool_ordering.tools_for_layer(layer.print_z()), &layer == &layers_to_print.back(), nullptr, 0, single_object_idx);
+
+
 ---
+### NB!
 
 ** Just to keep in mind: gfile.write(gcode->m_writer.travel_to_z(first_layer_height + gcode->m_config.z_offset.value, "Move to the first layer height"));
