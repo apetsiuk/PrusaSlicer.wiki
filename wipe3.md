@@ -8,6 +8,10 @@ atc_wipe_tower_data.tool_changes.reserve(1);
 atc_wipe_tower.generate(atc_wipe_tower_data.tool_changes);
 ```
 
+![image](https://user-images.githubusercontent.com/35607411/234092976-6e543dd8-ed2c-48dc-a97e-eb83555b56e3.png)
+![image](https://user-images.githubusercontent.com/35607411/234097060-4f3963ce-b043-4ae6-ab81-561001a08acf.png)
+
+
 ### Insert the obtained gcode
 
 ```
