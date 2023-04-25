@@ -18,6 +18,9 @@ After wipe tower generation the gcode is stored in:
 
 This is just a placeholders, there is no z-height tracking and proper gcode stitching
 
+![image](https://user-images.githubusercontent.com/35607411/234361027-815fca23-e3e2-41b9-8d1a-30e6c9801ef2.png)
+
+
 ---
 
 ### Insert the obtained gcode
@@ -44,16 +47,13 @@ The actual gcode inserting is in the `GCode::process_layer(...)` function:
 ```
 // Extrude the skirt, brim, support, perimeters, infill ordered by the extruders.
 for (unsigned int extruder_id : layer_tools.extruders) {
-    gcode += (layer_tools.has_wipe_tower && m_wipe_tower) ? 
-        m_wipe_tower->tool_change(*this, extruder_id, extruder_id == layer_tools.extruders.back()) : this->set_extruder(extruder_id, print_z);
+    gcode += m_wipe_tower->tool_change(*this, extruder_id, extruder_id == layer_tools.extruders.back());
     ...
     gcode += this->extrude_infill(print, by_region_specific, false);
     gcode += this->extrude_perimeters(print, by_region_specific);
     ...
 
-```
 
-```
 std::string WipeTowerIntegration::tool_change(GCode& gcodegen, int extruder_id, bool finish_layer)
 {
     ...
