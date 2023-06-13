@@ -1,3 +1,40 @@
+## Generate a list of printing pieces
+
+```
+void Print::layer_batch_labeling() {
+    ATC_linked_list printing_map_initial, printing_map_batched;
+    for (size_t L = 0; L < this->get_object(0)->layers().size(); L++) {
+        for (size_t R = 0; R < this->m_print_regions.size(); R++)
+        {
+            if (this->get_object(0)->layers()[L]->regions()[R]->slices.surfaces.size() != 0)
+            {
+                printing_map_initial.append_node(L, R, 0, 0); // layer, region, state, batch
+            }
+        }
+    }
+```
+
+![image](https://github.com/apetsiuk/PrusaSlicer/assets/35607411/2a6337b5-0077-4462-8a8a-8a26a716dc2a)
+
+
+But how do we know when to insert the supports??
+
+```
+if (instance_to_print.object_by_extruder.support != nullptr && !print_wipe_extrusions) {
+                                gcode->m_layer = layer_to_print.support_layer;
+                                gcode->m_object_layer_over_raft = false;
+                                // support_extrusion_role is erSupportMaterial, erSupportMaterialInterface or erMixed for all extrusion paths.
+                                //gcode_string += gcode->extrude_support(instance_to_print.object_by_extruder.support->chained_path_from(gcode->m_last_pos, instance_to_print.object_by_extruder.support_extrusion_role));
+                                gcode_string += gcode->extrude_support(layer_to_print.support_layer->support_fills);
+                                gcode->m_layer = layer_to_print.layer();
+                                gcode->m_object_layer_over_raft = object_layer_over_raft;
+                            }
+```
+
+
+
+
+
 ```
 if (instance_to_print.object_by_extruder.support != nullptr && !print_wipe_extrusions) {
                                 gcode->m_layer = layer_to_print.support_layer;
