@@ -23,6 +23,8 @@ void Print::layer_batch_labeling() {
 
 ![image](https://github.com/apetsiuk/PrusaSlicer/assets/35607411/e0e3ae26-33c0-498e-ac38-38339bb1ca8b)
 
+![image](https://github.com/apetsiuk/PrusaSlicer/assets/35607411/2f27254e-d718-4dbb-97ff-f66c02ccc2d8)
+
 
 ```
 if (instance_to_print.object_by_extruder.support != nullptr && !print_wipe_extrusions) {
