@@ -28,6 +28,15 @@ GCode.cpp
 ![image](https://github.com/apetsiuk/PrusaSlicer/assets/35607411/2f27254e-d718-4dbb-97ff-f66c02ccc2d8)
 
 
+### This is causing a vector out of range
+
+std::vector<GCode::InstanceToPrint> instances_to_print = gcode->sort_print_object_instances(objects_by_extruder_it->second, { layer_to_print }, ordering, single_object_instance_idx);
+
+
+![image](https://github.com/apetsiuk/PrusaSlicer/assets/35607411/efaf1acd-8add-4143-b7d4-99e64a6523ca)
+
+
+
 ```
 if (instance_to_print.object_by_extruder.support != nullptr && !print_wipe_extrusions) {
                                 gcode->m_layer = layer_to_print.support_layer;
