@@ -46,7 +46,10 @@ struct PrintStatistics
 
 ### GCode.cpp
 
-**DoExport::update_print_estimated_stats(m_processor, m_writer.extruders(), print->m_print_statistics);**
+// free functions called by GCode::_do_export()
+namespace DoExport {
+
+**952 DoExport::update_print_estimated_stats(m_processor, m_writer.extruders(), print->m_print_statistics);**
 
 ```
 static void update_print_estimated_stats(const GCodeProcessor& processor, const std::vector<Extruder>& extruders, PrintStatistics& print_statistics)
