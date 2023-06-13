@@ -17,7 +17,12 @@ void Print::layer_batch_labeling() {
 ![image](https://github.com/apetsiuk/PrusaSlicer/assets/35607411/2a6337b5-0077-4462-8a8a-8a26a716dc2a)
 
 
-But how do we know when to insert the supports??
+# But how do we know when to insert the supports??
+
+![image](https://github.com/apetsiuk/PrusaSlicer/assets/35607411/f8c51d64-9753-4644-9602-b4d61b44becf)
+
+![image](https://github.com/apetsiuk/PrusaSlicer/assets/35607411/e0e3ae26-33c0-498e-ac38-38339bb1ca8b)
+
 
 ```
 if (instance_to_print.object_by_extruder.support != nullptr && !print_wipe_extrusions) {
