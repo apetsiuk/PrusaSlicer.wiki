@@ -65,7 +65,30 @@ new
 
 added "Layer time (linear)" and "Layer time (logarithmic)"
 
-old
 
+Search in commits "volumetric flow rate": https://github.com/search?q=org%3Aprusa3d+volumetric+flow+rate&type=commits
+
+![image](https://github.com/apetsiuk/PrusaSlicer/assets/35607411/8be97366-20df-424d-9196-aa1bdfbe02e6)
+
+![image](https://github.com/apetsiuk/PrusaSlicer/assets/35607411/0db978c7-69fc-4d34-bd6b-205aa3fa7281)
+
+
+- [GCode Preview - Added visualization of volumetric flow rate](https://github.com/prusa3d/PrusaSlicer/commit/4a179c81d29eaad4dc3b4a107a31809b68615076)
+- [Fix of slow update when dragging the vertical slider in G-code viewer](https://github.com/prusa3d/PrusaSlicer/commit/daa0bbdb0cfad984565bbd4a17940a65ef28650e)
+
+
+
+---
+
+### https://github.com/search?q=org%3Aprusa3d+layer+time&type=commits
+
+- [Tech ENABLE_PREVIEW_LAYER_TIME - Implementation of coloring toolpaths…](https://github.com/prusa3d/PrusaSlicer/commit/fd3d673a1ebf72b923f394e5788e1fdefe8a370c)
+- [ENABLE_PREVIEW_LAYER_TIME -> Linear and logarithmic layer time visual…](https://github.com/prusa3d/PrusaSlicer/commit/f30fffa0bc0d5c4a978d94d2293185bb8e932a31)
+- [Added first layer print times to print statistics written at the end](https://github.com/prusa3d/PrusaSlicer/commit/e4c479aba44271632ca282b8c404411cdc9c13a7)
+
+
+![image](https://github.com/apetsiuk/PrusaSlicer/assets/35607411/38e4422e-e13d-4d99-abdc-1a5c8fc42267)
+
+https://github.com/prusa3d/PrusaSlicer/commit/4d483f323f732ceccf6e581e160b962aa49d09f5
 
 
