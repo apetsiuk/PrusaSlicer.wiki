@@ -82,6 +82,9 @@ Search in commits "volumetric flow rate": https://github.com/search?q=org%3Aprus
 
 ### https://github.com/search?q=org%3Aprusa3d+layer+time&type=commits
 
+![image](https://github.com/apetsiuk/PrusaSlicer/assets/35607411/f3a4014d-d5fc-49c5-8f3f-0dd53525503b)
+
+
 - [Tech ENABLE_PREVIEW_LAYER_TIME - Implementation of coloring toolpaths…](https://github.com/prusa3d/PrusaSlicer/commit/fd3d673a1ebf72b923f394e5788e1fdefe8a370c)
 - [ENABLE_PREVIEW_LAYER_TIME -> Linear and logarithmic layer time visual…](https://github.com/prusa3d/PrusaSlicer/commit/f30fffa0bc0d5c4a978d94d2293185bb8e932a31)
 - [Added first layer print times to print statistics written at the end](https://github.com/prusa3d/PrusaSlicer/commit/e4c479aba44271632ca282b8c404411cdc9c13a7)
