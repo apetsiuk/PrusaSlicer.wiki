@@ -10,3 +10,48 @@ class Preview : public wxPanel
 
 ![image](https://github.com/apetsiuk/PrusaSlicer/assets/35607411/57898465-3d6c-472f-bd60-6c329d0d3fb9)
 
+---
+
+```
+class View3D : public wxPanel
+{
+    View3D(wxWindow* parent, Bed3D& bed, Model* model, DynamicPrintConfig* config, BackgroundSlicingProcess* process);
+    void reload_scene(bool refresh_immediately, bool force_full_scene_refresh = false);
+}
+
+class Preview : public wxPanel
+{
+    DynamicPrintConfig* m_config;
+    BackgroundSlicingProcess* m_process;
+    GCodeProcessorResult* m_gcode_result;
+
+    DoubleSlider::Control* m_layers_slider{ nullptr };
+    DoubleSlider::Control* m_moves_slider{ nullptr };
+
+
+    enum class OptionType : unsigned int
+    {
+        Travel,
+        Wipe,
+        Retractions,
+        Unretractions,
+        Seams,
+        ToolChanges,
+        ColorChanges,
+        PausePrints,
+        CustomGCodes,
+        CenterOfGravity,
+        Shells,
+        ToolMarker,
+        Legend
+    };
+
+    void load_print(bool keep_z_range = false);
+    void reload_print(bool keep_volumes = false);
+    void refresh_print();
+
+    void update_moves_slider();
+    void update_layers_slider(const std::vector<double>& layers_z, bool keep_z_range = false);
+}
+
+```
