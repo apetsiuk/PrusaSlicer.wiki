@@ -55,3 +55,7 @@ class Preview : public wxPanel
 }
 
 ```
+
+![image](https://github.com/apetsiuk/PrusaSlicer/assets/35607411/99a22e51-69d8-418f-9d65-7ac1582f3c8a)
+
+
