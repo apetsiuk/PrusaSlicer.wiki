@@ -59,3 +59,13 @@ class Preview : public wxPanel
 ![image](https://github.com/apetsiuk/PrusaSlicer/assets/35607411/99a22e51-69d8-418f-9d65-7ac1582f3c8a)
 
 
+new
+
+![image](https://github.com/apetsiuk/PrusaSlicer/assets/35607411/376c650c-2e76-4e58-b1c3-cabb08a7347b)
+
+added "Layer time (linear)" and "Layer time (logarithmic)"
+
+old
+
+
+
