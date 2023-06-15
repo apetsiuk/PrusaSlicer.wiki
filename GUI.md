@@ -117,5 +117,6 @@ https://github.com/prusa3d/PrusaSlicer/commit/7a0df4bcb487c6f6e6fd3d3505ee12a541
 
 ![image](https://github.com/apetsiuk/PrusaSlicer/assets/35607411/43976c9a-09f2-44cd-bc6e-d940e72e470f)
 
+![image](https://github.com/apetsiuk/PrusaSlicer/assets/35607411/1681a2fd-976d-4f00-a09d-b061716d7aa8)
 
 
