@@ -94,4 +94,28 @@ Search in commits "volumetric flow rate": https://github.com/search?q=org%3Aprus
 
 https://github.com/prusa3d/PrusaSlicer/commit/4d483f323f732ceccf6e581e160b962aa49d09f5
 
+---
+
+## GUI_Preview.cpp
+
+![image](https://github.com/apetsiuk/PrusaSlicer/assets/35607411/7bcd11e4-98b6-419f-a401-577ec08b2ae0)
+
+![image](https://github.com/apetsiuk/PrusaSlicer/assets/35607411/81a3863b-8f66-4330-884c-ba08b00ab1b3)
+
+![image](https://github.com/apetsiuk/PrusaSlicer/assets/35607411/68e99d85-a1db-458b-a5e6-2d1f0d27e4a3)
+
+void Preview::load_print_as_fff(bool keep_z_range)
+
+![image](https://github.com/apetsiuk/PrusaSlicer/assets/35607411/f108cbd7-3f50-494a-9dc3-841c689b3da5)
+
+![image](https://github.com/apetsiuk/PrusaSlicer/assets/35607411/e9028140-ddac-4100-9848-b906dd576dc1)
+
+![image](https://github.com/apetsiuk/PrusaSlicer/assets/35607411/c27069d4-dc24-49ec-9855-fbd44d99bf85)
+
+
+https://github.com/prusa3d/PrusaSlicer/commit/7a0df4bcb487c6f6e6fd3d3505ee12a5416df368#diff-377a1e0a9bc41d63bbd9cba1acb0b03597488a60065b6d12105546925f2fc3fa
+
+![image](https://github.com/apetsiuk/PrusaSlicer/assets/35607411/43976c9a-09f2-44cd-bc6e-d940e72e470f)
+
+
 
