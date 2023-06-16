@@ -121,3 +121,28 @@ https://github.com/prusa3d/PrusaSlicer/commit/7a0df4bcb487c6f6e6fd3d3505ee12a541
 
 ![image](https://github.com/apetsiuk/PrusaSlicer/assets/35607411/fee77668-12d7-4996-9c8b-49fa1068b048)
 
+---
+
+
+- [GCodeViewer -> Extrusion toolpaths colored by color print (wip) + vis…](https://github.com/prusa3d/PrusaSlicer/commit/7a0df4bcb487c6f6e6fd3d3505ee12a5416df368)
+- https://github.com/search?q=repo%3Aprusa3d%2FPrusaSlicer+slice+now+button&type=commits
+ [Added tooltip [Ctrl - R] to the Slice now button](https://github.com/prusa3d/PrusaSlicer/commit/0a3500b5ab7cb2399e9faea72dd50457902dbbe1)
+- [Switching to the preview screen when the "Slice now" button is pressed.](https://github.com/prusa3d/PrusaSlicer/commit/d383f3591dd5e1cc8f9911e439803ce7cd9a576f)
+- [Do not automatically start slicing when switching to gcode preview if…](https://github.com/prusa3d/PrusaSlicer/commit/05c49762327a0f703325a02a94ce0de80f190fd9)
+- [Disable "Slice now" and "Export G-code" buttons during BGP](https://github.com/prusa3d/PrusaSlicer/commit/3c8620365593928aedeec0ea3b2f11091f07d93f)
+- [One more fix to updates of the "Slice now" and "Export G-code buttons"](https://github.com/prusa3d/PrusaSlicer/commit/129c35b71438162ae5a0c7a335dd464af118c26e)
+- [Implemented another behavior of the "Slice Now" / "Export/Send G-code…](https://github.com/prusa3d/PrusaSlicer/commit/a123099f804e869e5e11d643a25993f15b98d33c)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
