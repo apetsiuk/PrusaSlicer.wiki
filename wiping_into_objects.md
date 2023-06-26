@@ -68,6 +68,7 @@ const WipingExtrusions::ExtruderPerCopy* WipingExtrusions::get_extruder_override
 ```
 ToolOrdering 		atc_tool_ordering;
 WipeTowerData           atc_wipe_tower_data{ atc_tool_ordering };
+WipeTower atc_wipe_tower(fff_print.m_config, wipe_volumes, fff_print.m_wipe_tower_data.tool_ordering.first_extruder());
 ```
 
 
