@@ -201,7 +201,9 @@ float mark_wiping_extrusions(const Print& print, unsigned int old_extruder, unsi
 std::map<const ExtrusionEntity*, ExtruderPerCopy> entity_map;  // to keep track of who prints what
 
 
-## mark_wiping_extrusions
+## float WipingExtrusions::mark_wiping_extrusions(const Print& print, unsigned int old_extruder, unsigned int new_extruder, float volume_to_wipe)
+
+### return volume_to_wipe;
 
 // Following function iterates through all extrusions on the layer, remembers those that could be used for wiping after toolchange
 // and returns volume that is left to be wiped on the wipe tower.
@@ -297,7 +299,23 @@ float WipingExtrusions::mark_wiping_extrusions(const Print& print, unsigned int 
 ```
 
 
+# NB
 
+```
+// Now the same for perimeters - see comments above for explanation:
+                if (object->config().wipe_into_objects && print.config().infill_first == perimeters_done)
+                {
+                    for (const ExtrusionEntity* ee : layerm->perimeters.entities) {
+                        auto* fill = dynamic_cast<const ExtrusionEntityCollection*>(ee);
+                        if (is_overriddable(*fill, print.config(), *object, region) && !is_entity_overridden(fill, copy) && fill->total_volume() > min_infill_volume) {
+                            set_extruder_override(fill, copy, new_extruder, num_of_copies);
+                            if ((volume_to_wipe -= float(fill->total_volume())) <= 0.f)
+                            	// More material was purged already than asked for.
+	                            return 0.f;
+                        }
+                    }
+                }
+```
 
 
 
