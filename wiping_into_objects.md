@@ -63,6 +63,14 @@ void WipingExtrusions::ensure_perimeters_infills_order(const Print& print)
 const WipingExtrusions::ExtruderPerCopy* WipingExtrusions::get_extruder_overrides(const ExtrusionEntity* entity, int correct_extruder_id, size_t num_of_copies)
 ```
 
+---
+
+```
+ToolOrdering 		atc_tool_ordering;
+WipeTowerData           atc_wipe_tower_data{ atc_tool_ordering };
+```
+
+
 
 
 
