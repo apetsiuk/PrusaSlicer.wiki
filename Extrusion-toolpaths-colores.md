@@ -9,4 +9,33 @@ GCodeProcessor.hpp
 
 ![image](https://github.com/apetsiuk/PrusaSlicer/assets/35607411/bd425901-e9f7-4b81-a2e8-cf96a027c258)
 
+---
+
+# GCodeViewer.cpp "EViewType::Tool" appearance
+
+- void GCodeViewer::**refresh**(const GCodeProcessorResult& gcode_result, const std::vector<std::string>& str_tool_colors){...}
+- void GCodeViewer::**refresh_render_paths**(bool keep_sequential_current_first, bool keep_sequential_current_last) const {...}
+- void GCodeViewer::**render_legend**(float& legend_height){...}
+
+
+## void GCodeViewer::refresh_render_paths
+
+- **case EViewType::Height:         { color = m_extrusions.ranges.height.get_color_at(path.height); break; }**
+- case EViewType::Tool:           { color = m_tool_colors[path.extruder_id]; break; }
+
+
+## void GCodeViewer::render_legend
+
+- if (m_view_type == EViewType::Tool){...// calculate used filaments data}
+- if (m_view_type == EViewType::FeatureType)
+        append_headers({ _u8L(""), _u8L("Time"), _u8L("Percentage"), _u8L("Used filament") }, offsets);
+- else if (m_view_type == EViewType::Tool)
+        append_headers({ _u8L(""), _u8L("Used filament"), _u8L(""), _u8L("") }, offsets);
+- case EViewType::Height:               { append_range(m_extrusions.ranges.height, 3); break; }
+- case EViewType::Tool:  append_item(EItemType::Rect, m_tool_colors[extruder_id], _u8L("Extruder") + " " + std::to_string(extruder_id + 1), 
+                        true, "", 0.0f, 0.0f, offsets, used_filaments_m[i], used_filaments_g[i]);
+
+
+
+
 
