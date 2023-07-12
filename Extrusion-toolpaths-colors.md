@@ -36,6 +36,6 @@ GCodeProcessor.hpp
                         true, "", 0.0f, 0.0f, offsets, used_filaments_m[i], used_filaments_g[i]);
 
 
-
+## Check *struct Ranges* at GCodeViewer.hpp
 
 
