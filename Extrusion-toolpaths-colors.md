@@ -59,3 +59,26 @@ ColorRGBA GCodeViewer::Extrusions::Range::get_color_at(float value, EType type) 
 
 ![image](https://github.com/apetsiuk/PrusaSlicer/assets/35607411/82681c44-1c1a-49c1-ac2e-32cde269a35e)
 
+- std::string GCode::extrude_perimeters(const Print &print, const std::vector<ObjectByExtruder::Island::Region> &by_region)
+- std::string GCode::extrude_entity(const ExtrusionEntity &entity, const std::string_view description, double speed)
+- std::string GCode::extrude_path(ExtrusionPath path, std::string_view description, double speed)
+- std::string GCode::_extrude(const ExtrusionPath &path, const std::string_view description, double speed)
+
+inside _extrude():
+
+```
+    // extrude arc or line
+    if (m_enable_extrusion_role_markers)
+    {
+        if (path.role() != m_last_extrusion_role)
+        {
+            m_last_extrusion_role = path.role();
+            if (m_enable_extrusion_role_markers)
+            {
+                char buf[32];
+                sprintf(buf, ";_EXTRUSION_ROLE:%d\n", int(m_last_extrusion_role));
+                gcode += buf;
+            }
+        }
+    }
+```
