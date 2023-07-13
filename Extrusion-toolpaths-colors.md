@@ -38,4 +38,24 @@ GCodeProcessor.hpp
 
 ## Check *struct Ranges* at GCodeViewer.hpp
 
+---
+
+# Set the color for extrusions
+
+- case EViewType::Height: { color = m_extrusions.ranges.height.get_color_at(path.height); break; }
+- case EViewType::ATCLayerBatching: { color = m_extrusions.ranges.atc_batching.get_color_at(132); break; }
+
+
+    
+ColorRGBA GCodeViewer::Extrusions::Range::get_color_at(float value, EType type) const
+
+(GCodeViewer.hpp): Slic3r::GUI::GCodeViewer::Path. Struct Path is used to identify different toolpath sub-types inside an IBuffer.
+
+---
+
+**GCode.cpp**
+
+![image](https://github.com/apetsiuk/PrusaSlicer/assets/35607411/357bfaaa-0f7e-4ce5-91c2-fbdc8cbc15fe)
+
+![image](https://github.com/apetsiuk/PrusaSlicer/assets/35607411/82681c44-1c1a-49c1-ac2e-32cde269a35e)
 
