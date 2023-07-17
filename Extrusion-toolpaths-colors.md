@@ -102,8 +102,25 @@ GCodeViewer.cpp
 
 ![image](https://github.com/apetsiuk/PrusaSlicer/assets/35607411/f29139cd-edcb-4f8a-8484-c372648d4a45)
 
+---
+
+![image](https://github.com/apetsiuk/PrusaSlicer/assets/35607411/6e47dc7e-cf63-4eb6-9b29-1b2f347cf6d3)
+
+![image](https://github.com/apetsiuk/PrusaSlicer/assets/35607411/421e9f38-6e4f-4d7b-b87b-028ba24d8e3e)
 
 
+# GCodeProcessor
 
+GCodeProcessor.hpp
+
+![image](https://github.com/apetsiuk/PrusaSlicer/assets/35607411/8d2a3b3e-a4ac-47d9-9535-9888915a9a00)
+
+![image](https://github.com/apetsiuk/PrusaSlicer/assets/35607411/7861b749-dfc8-4da6-8a47-872819047190)
+
+![image](https://github.com/apetsiuk/PrusaSlicer/assets/35607411/50c843cb-1a46-4b07-9421-b231117edf46)
+
+![image](https://github.com/apetsiuk/PrusaSlicer/assets/35607411/e475a02a-e19c-4f25-b063-2ae6beffabe2)
+
+![image](https://github.com/apetsiuk/PrusaSlicer/assets/35607411/8d5edd81-b344-4786-b321-687428d55554)
 
 
