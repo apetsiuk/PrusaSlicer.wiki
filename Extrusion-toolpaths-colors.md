@@ -100,8 +100,6 @@ GCodeViewer.cpp
 
 ![image](https://github.com/apetsiuk/PrusaSlicer/assets/35607411/82900d9d-40aa-4a91-8cdb-f2fa10a3b2c5)
 
-![image](https://github.com/apetsiuk/PrusaSlicer/assets/35607411/342f1824-4677-4201-8199-3acd1c0d2802)
-
 ![image](https://github.com/apetsiuk/PrusaSlicer/assets/35607411/f29139cd-edcb-4f8a-8484-c372648d4a45)
 
 
