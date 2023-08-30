@@ -56,5 +56,7 @@ m_print_config.option<ConfigOptionBool>("atc_enable_tool_clustering")->value = t
 if (m_print_config.option<ConfigOptionBool>("atc_enable_tool_clustering")->value) {...}
 ```
 
-
-
+OR
+```
+double critical_intersection = print.m_objects[0]->config().atc_critical_intersection_area; // 0.5
+```
