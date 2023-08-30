@@ -6,7 +6,7 @@ commits [```1641b2b```](https://github.com/apetsiuk/PrusaSlicer/commit/1641b2b81
 To add a few variables to the PrusaSlicer GUI you have to modify the following files:
 
 - slic3r/GUI/Tab.cpp
-- libslic3r/PrusaConfig.hpp
+- libslic3r/PrintConfig.hpp
 - libslic3r/PrintConfig.cpp
 - libslic3r/Preset.cpp
 
@@ -22,7 +22,7 @@ page = add_options_page(L("Tool Clustering"), "atc_tool_clustering.png"); // ../
     optgroup->append_single_option_line("atc_enable_tool_clustering");
 ```
 
-**PrusaConfig.hpp**
+**PrintConfig.hpp**
 ```
 PRINT_CONFIG_CLASS_DEFINE(
     PrintObjectConfig,
