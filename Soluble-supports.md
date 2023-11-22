@@ -1,4 +1,4 @@
-www
+[MMU2S and soluble materials (PVA/BVOH)](https://help.prusa3d.com/article/mmu2s-and-soluble-materials-pva-bvoh_162860)
 
 ![image](https://github.com/apetsiuk/PrusaSlicer/assets/35607411/9291ffa0-af21-414f-8ea0-19c89ea616ac)
 
