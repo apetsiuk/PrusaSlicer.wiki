@@ -15,3 +15,84 @@
 ![image](https://github.com/apetsiuk/PrusaSlicer/assets/35607411/0a7f0d65-eb59-4d15-9fd8-9300e725f976)
 
 ![image](https://github.com/apetsiuk/PrusaSlicer/assets/35607411/62f5b617-9ed3-48c5-a439-ffc41965873e)
+
+
+double check_region_intersection(LayerRegion& a, LayerRegion& b)
+{
+    ExPolygons A_polygons = to_expolygons(a.slices.surfaces); // upper
+    ExPolygons B_polygons = to_expolygons(b.slices.surfaces); // lower
+    ExPolygons region_intersection = intersection_ex(A_polygons, B_polygons);
+
+    double A_expolygon_area = area(A_polygons);
+    double B_expolygon_area = area(B_polygons);
+    double intersection_area = area(region_intersection);
+    return intersection_area;
+}
+
+double ATC_find_region_area(LayerRegion& region)
+{
+    ExPolygons region_polygon = to_expolygons(region.slices.surfaces);
+    double region_area = area(region_polygon);
+    return region_area;
+}
+
+
+
+inline Polygons to_polygons(const SurfacesPtr &src)
+{
+    size_t num = 0;
+    for (SurfacesPtr::const_iterator it = src.begin(); it != src.end(); ++it)
+        num += (*it)->expolygon.holes.size() + 1;
+    Polygons polygons;
+    polygons.reserve(num);
+    for (SurfacesPtr::const_iterator it = src.begin(); it != src.end(); ++it) {
+        polygons.emplace_back((*it)->expolygon.contour);
+        for (Polygons::const_iterator ith = (*it)->expolygon.holes.begin(); ith != (*it)->expolygon.holes.end(); ++ith)
+            polygons.emplace_back(*ith);
+    }
+    return polygons;
+}
+
+inline ExPolygons to_expolygons(const Surfaces &src)
+{
+    ExPolygons expolygons;
+    expolygons.reserve(src.size());
+    for (Surfaces::const_iterator it = src.begin(); it != src.end(); ++it)
+        expolygons.emplace_back(it->expolygon);
+    return expolygons;
+}
+
+
+
+
+
+Slic3r::ExPolygons union_ex(const Slic3r::ExPolygons &subject)
+    { return PolyTreeToExPolygons(clipper_do_polytree(ClipperLib::ctUnion, ClipperUtils::ExPolygonsProvider(subject), ClipperUtils::EmptyPathsProvider(), ClipperLib::pftNonZero)); }
+Slic3r::ExPolygons union_ex(const Slic3r::Surfaces &subject)
+    { return PolyTreeToExPolygons(clipper_do_polytree(ClipperLib::ctUnion, ClipperUtils::SurfacesProvider(subject), ClipperUtils::EmptyPathsProvider(), ClipperLib::pftNonZero)); }
+
+
+
+
+using ExPolygons = std::vector<ExPolygon>;
+
+
+
+
+
+double ATC_find_region_perimiter(LayerRegion& region)
+{
+    ExPolygons region_polygon = to_expolygons(region.slices.surfaces);
+    //region_polygon[0].contour;
+    double region_perimiter = region_polygon[0].contour.length();
+    return region_perimiter;
+}
+
+
+
+
+
+
+
+
+
