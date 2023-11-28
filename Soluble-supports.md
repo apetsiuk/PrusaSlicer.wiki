@@ -17,6 +17,7 @@
 ![image](https://github.com/apetsiuk/PrusaSlicer/assets/35607411/62f5b617-9ed3-48c5-a439-ffc41965873e)
 
 
+```
 double check_region_intersection(LayerRegion& a, LayerRegion& b)
 {
     ExPolygons A_polygons = to_expolygons(a.slices.surfaces); // upper
@@ -87,7 +88,7 @@ double ATC_find_region_perimiter(LayerRegion& region)
     double region_perimiter = region_polygon[0].contour.length();
     return region_perimiter;
 }
-
+```
 
 
 
