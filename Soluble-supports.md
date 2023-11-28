@@ -7,3 +7,9 @@
 ![image](https://github.com/apetsiuk/PrusaSlicer/assets/35607411/ac42d422-cbea-418f-96bc-bd36e9605151)
 
 ![image](https://github.com/apetsiuk/PrusaSlicer/assets/35607411/7d0d97b3-77e7-46d7-bd75-58f951d5c165)
+
+--------------------
+
+![image](https://github.com/apetsiuk/PrusaSlicer/assets/35607411/ed1e3a85-7924-49d0-847c-3693ba8f6c4a)
+
+![image](https://github.com/apetsiuk/PrusaSlicer/assets/35607411/0a7f0d65-eb59-4d15-9fd8-9300e725f976)
