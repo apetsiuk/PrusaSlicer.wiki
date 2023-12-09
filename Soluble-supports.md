@@ -91,7 +91,31 @@ double ATC_find_region_perimiter(LayerRegion& region)
 ```
 
 
+# Code
 
+```
+if (support_dontcare || interface_dontcare) {
+                                // Some support will be printed with "don't care" material, preferably non-soluble.
+                                // Is the current extruder assigned a soluble filament?
+                                unsigned int dontcare_extruder = current_extruder_idx;
+                                if (fff_print.config().filament_soluble.get_at(dontcare_extruder)) {
+                                    // The last extruder printed on the previous layer extrudes soluble filament.
+                                    // Try to find a non-soluble extruder on the same layer.
+                                    
+                                    for (unsigned int extruder_id : layer_tools.extruders)
+                                        if (!fff_print.config().filament_soluble.get_at(extruder_id)) {
+                                            dontcare_extruder = extruder_id;
+                                            break;
+                                        }
+                                        
+                                    ;
+                                }
+                                if (support_dontcare)
+                                    support_extruder = dontcare_extruder;
+                                if (interface_dontcare)
+                                    interface_extruder = dontcare_extruder;
+                            }
+```
 
 
 
