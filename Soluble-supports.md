@@ -123,4 +123,11 @@ if (support_dontcare || interface_dontcare) {
 
 ![image](https://github.com/apetsiuk/PrusaSlicer/assets/35607411/203c3b2f-5b71-4ed4-beb7-c2d99a92ccf8)
 
+---
+
+![image](https://github.com/apetsiuk/PrusaSlicer/assets/35607411/e1ddbfe8-43cf-426f-b286-ac5799ba19a6)
+
+![image](https://github.com/apetsiuk/PrusaSlicer/assets/35607411/a0d92dc7-299b-49ea-b8ea-74c741c87167)
+
+
 
