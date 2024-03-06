@@ -129,5 +129,6 @@ if (support_dontcare || interface_dontcare) {
 
 ![image](https://github.com/apetsiuk/PrusaSlicer/assets/35607411/a0d92dc7-299b-49ea-b8ea-74c741c87167)
 
+![image](https://github.com/apetsiuk/PrusaSlicer/assets/35607411/e2e4b09a-40c5-4526-a69f-ccb87022fc1b)
 
 
