@@ -140,6 +140,20 @@ if (support_dontcare || interface_dontcare) {
 
 ![image](https://github.com/apetsiuk/PrusaSlicer/assets/35607411/19b5c8c3-0af6-4f62-8d72-05bf580c6ada)
 
+----
+---
+---
+
+![image](https://github.com/apetsiuk/PrusaSlicer/assets/35607411/92be63c7-9069-4ec1-8aa9-5fe73da2e4a7)
+
+![image](https://github.com/apetsiuk/PrusaSlicer/assets/35607411/feaf4306-ba44-4487-a470-2d7ab60c6bb3)
+
+![image](https://github.com/apetsiuk/PrusaSlicer/assets/35607411/d9f85327-e169-48d1-9f14-c7a2a43e2869)
+
+![image](https://github.com/apetsiuk/PrusaSlicer/assets/35607411/c11ce94a-7838-4d73-a95c-9290a521d1b5)
+
+
+
 
 
 
