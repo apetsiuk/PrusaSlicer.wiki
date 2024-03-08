@@ -152,7 +152,9 @@ if (support_dontcare || interface_dontcare) {
 
 ![image](https://github.com/apetsiuk/PrusaSlicer/assets/35607411/c11ce94a-7838-4d73-a95c-9290a521d1b5)
 
+![image](https://github.com/apetsiuk/PrusaSlicer/assets/35607411/0cf4fc22-98d5-4d8b-af98-d640683b3315)
 
+![image](https://github.com/apetsiuk/PrusaSlicer/assets/35607411/03ac0023-d662-41a1-af72-ad32513b6cb0)
 
 
 
