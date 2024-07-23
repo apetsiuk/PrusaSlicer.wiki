@@ -8,8 +8,12 @@
 --> Batch colors
 --> Intersection regions
 - Update print statistics
-- Generate an CSV file with an initial printing map
+- Generate a CSV file with an initial printing map
 - ITC algorithm
+--> Generation initial printing map (definition of PM itself)
+--> Layer batching
+--> Adding wiping layers
+--> Support processing
 
 
 
