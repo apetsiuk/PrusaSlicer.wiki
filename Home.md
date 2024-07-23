@@ -14,6 +14,7 @@
 --> Layer batching
 --> Adding wiping layers
 --> Support processing
+- "TSP" python (add the script to the repository)
 
 
 
