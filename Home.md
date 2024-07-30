@@ -1,5 +1,5 @@
-- Ch. 1 - Program flow
-- Ch. 2 - Run processing from the GUI
+- [Ch. 1 - Program flow]()
+- [Ch. 2 - Run processing from the GUI](https://github.com/apetsiuk/PrusaSlicer/wiki/GUI:-Start-as-GUI-App)
 - Add a control tab to the GUI
    - Adding max region intersection
    - Safe batch height
@@ -16,8 +16,9 @@
 --> Support processing
 - "TSP" python (add the script to the repository)
 
+----
 
-
+Under development
 
 - [Adding new parameters to the GUI](https://github.com/apetsiuk/PrusaSlicer/wiki/Adding-new-parameters-to-the-GUI)
 - [Region intersection](https://github.com/apetsiuk/PrusaSlicer/wiki/Region-intersection)
