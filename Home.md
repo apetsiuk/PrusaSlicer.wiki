@@ -1,5 +1,5 @@
 - [Ch. 1 - Program flow](https://github.com/apetsiuk/PrusaSlicer/wiki/Ch.-1-%E2%80%90-Program-flow)
-- [Ch. 2 - Run processing from the GUI](https://github.com/apetsiuk/PrusaSlicer/wiki/GUI:-Start-as-GUI-App)
+- [Ch. 2 - Run processing from the GUI](https://github.com/apetsiuk/PrusaSlicer/wiki/Ch.-2-%E2%80%90-GUI:-Start-as-GUI-App)
 - Add a control tab to the GUI
    - Adding max region intersection
    - Safe batch height
