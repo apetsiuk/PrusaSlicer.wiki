@@ -1,12 +1,12 @@
 - Ch. 1 - Program flow
 - Ch. 2 - Run processing from the GUI
 - Add a control tab to the GUI
---> Adding max region intersection
---> Safe batch height
---> ...
+   - Adding max region intersection
+   - Safe batch height
+   - ...
 - Add a color visualization to the GUI
---> Batch colors
---> Intersection regions
+   - Batch colors
+      - Intersection regions
 - Update print statistics
 - Generate a CSV file with an initial printing map
 - ITC algorithm
