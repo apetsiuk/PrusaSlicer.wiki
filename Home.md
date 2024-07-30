@@ -1,5 +1,5 @@
-- Program flow
-- Run processing from the GUI
+- Ch. 1 - Program flow
+- Ch. 2 - Run processing from the GUI
 - Add a control tab to the GUI
 --> Adding max region intersection
 --> Safe batch height
