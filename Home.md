@@ -5,22 +5,15 @@
    - Adding max region intersection
    - Safe batch height
    - ...
-- Add a color visualization to the GUI
+- [Ch. 4 - **Add a color visualization to the GUI**](https://github.com/apetsiuk/PrusaSlicer/wiki/Ch.-4-%E2%80%90-GUI:-Add-Slider)
    - Batch colors
       - Intersection regions
-- Update print statistics
+- [Ch. 5 - **Update print statistics**](https://github.com/apetsiuk/PrusaSlicer/wiki/Ch.-5-%E2%80%90-Print-Statistics)
 - Generate a CSV file with an initial printing map
 - ITC algorithm
---> Generation initial printing map (definition of PM itself)
---> Layer batching
---> Adding wiping layers
---> Support processing
+   - Generation initial printing map (definition of PM itself)
+   - Layer batching
+   - Adding wiping layers
+   - Support processing
 - "TSP" python (add the script to the repository)
-
-----
-
-Under development
-
-- [Adding new parameters to the GUI](https://github.com/apetsiuk/PrusaSlicer/wiki/Adding-new-parameters-to-the-GUI)
-- [Region intersection](https://github.com/apetsiuk/PrusaSlicer/wiki/Region-intersection)
 
