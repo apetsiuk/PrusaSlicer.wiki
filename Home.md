@@ -9,11 +9,17 @@
    - Batch colors
       - Intersection regions
 - [Ch. 5 - **Update print statistics**](https://github.com/apetsiuk/PrusaSlicer/wiki/Ch.-5-%E2%80%90-Print-Statistics)
-- Generate a CSV file with an initial printing map
-- ITC algorithm
+- Ch. 6 - **ITC algorithm**
    - Generation initial printing map (definition of PM itself)
    - Layer batching
    - Adding wiping layers
    - Support processing
+- Ch. 7 - **Wiping**
+   - [Ch. 7.1 - **Wipe tower generation**](https://github.com/apetsiuk/PrusaSlicer/wiki/Ch.-7.1-%E2%80%90-Wipe-Tower)
+   - [Ch. 7.2 - **Wiping into objects**](https://github.com/apetsiuk/PrusaSlicer/wiki/Ch.-7.2-%E2%80%90-wiping_into_objects)
+- Ch. 8 - **Support processing**
+   - [Ch. 8.1 - **Regular supports**](https://github.com/apetsiuk/PrusaSlicer/wiki/Ch.-8.1-%E2%80%90-Supports)
+   - [Ch. 8.2 - **Soluble supports**](https://github.com/apetsiuk/PrusaSlicer/wiki/Ch.-8.2-%E2%80%90-Soluble-supports)
+- [Ch. 9 - **Generate a CSV file with an initial printing map**](https://github.com/apetsiuk/PrusaSlicer/wiki/Ch.-9-%E2%80%90-CSV:-Create-a-.csv-report-with-a-final-printing-map)
 - "TSP" python (add the script to the repository)
 
