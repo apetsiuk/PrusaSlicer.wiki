@@ -1,28 +1,32 @@
-PrusaSlicer.cpp
+To run the ITC algorithm from the GUI, the following changes need to be made:
+
+- In Solution Explorer: **libslic3r_gui/BackgroundSlicingProcess.cpp**
+- In source folder: **src/slic3r/GUI/BackgroundSlicingProcess.cpp**
+
+commit: [```7705f61```](https://github.com/apetsiuk/PrusaSlicer/commit/7705f6183c9ef65ad6b85f057e5a298cba6e1c29)
 
 ```
-int CLI::run(int argc, char **argv)
+// This function may one day be merged into the Print, but historically the print was separated
+// from the G-code generator.
+void BackgroundSlicingProcess::process_fff()
 {
+	assert(m_print == m_fff_print);
+    m_print->process();
+	wxCommandEvent evt(m_event_slicing_completed_id);
+	// Post the Slicing Finished message for the G-code viewer to update.
+	// Passing the timestamp 
+	evt.SetInt((int)(m_fff_print->step_state_with_timestamp(PrintStep::psSlicingFinished).timestamp));
+	wxQueueEvent(GUI::wxGetApp().mainframe->m_plater, evt.Clone());
+
+	
+	if(m_print->full_print_config().option<ConfigOptionBool>("atc_enable_tool_clustering")->value == true) // itc layer batching
+		m_fff_print->export_batched_gcode(m_temp_output_path, m_gcode_result, [this](const ThumbnailsParams& params) { return this->render_thumbnails(params); }); // atc layer batching
+	else // regular slicing
+		m_fff_print->export_gcode(m_temp_output_path, m_gcode_result, [this](const ThumbnailsParams& params) { return this->render_thumbnails(params); }); // regular slicing
 ...
-if (start_gui){...}
-return 0;
-}
+
 ```
 
-![image](https://github.com/apetsiuk/PrusaSlicer/assets/35607411/d7031a09-ffc3-4358-a106-18d8503bdd00)
-
-
-GUI_Init.cpp
-
-![image](https://github.com/apetsiuk/PrusaSlicer/assets/35607411/6d9fd74f-a84a-460e-9249-3a5f5ea277bb)
-
-
-- GUI_App --
-- Platter
-- Mainframe
-
-
-![image](https://github.com/apetsiuk/PrusaSlicer/assets/35607411/acb581ef-0464-466d-acf2-bd7afe8d0a4c)
 
 
 [GUI/BackgroundSlicingProcess.cpp](https://github.com/prusa3d/PrusaSlicer/blob/e0f7263a4c8d3574ff9ab09b08363be55ef17da3/src/slic3r/GUI/BackgroundSlicingProcess.cpp#L147)
