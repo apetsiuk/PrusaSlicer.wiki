@@ -6,7 +6,7 @@
    - Adding max region intersection
    - Safe batch height
    - ...
-- [Ch. 4 - **Add a color visualization to the GUI**](https://github.com/apetsiuk/PrusaSlicer/wiki/Ch.-4-%E2%80%90-GUI:-Add-Slider)
+- [Ch. 4 - **Add a color visualization to the GUI**](https://github.com/apetsiuk/PrusaSlicer/wiki/Ch.-4-%E2%80%90-Add-a-color-visualization-to-the-GUI)
    - Batch colors
       - Intersection regions
 - [Ch. 5 - **Update print statistics**](https://github.com/apetsiuk/PrusaSlicer/wiki/Ch.-5-%E2%80%90-Print-Statistics)
