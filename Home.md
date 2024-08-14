@@ -9,9 +9,9 @@
    - Batch colors
    - Intersection regions
 - [Ch. 5 - **Update print statistics**](https://github.com/apetsiuk/PrusaSlicer/wiki/Ch.-5-%E2%80%90-Print-Statistics)
-- Ch. 6 - **ITC algorithm**
-   - Generation initial printing map (definition of PM itself)
+- Ch. 6 - [**ITC algorithm**](https://github.com/apetsiuk/PrusaSlicer/wiki/Ch.-6-%E2%80%90-ITC-algorithm)
    - Layer batching
+   - Generation initial printing map (definition of PM itself)
    - Adding wiping layers
    - Support processing
 - Ch. 7 - **Wiping**
