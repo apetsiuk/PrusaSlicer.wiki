@@ -3,7 +3,13 @@ To run the ITC algorithm from the GUI, the following changes need to be made:
 - In Solution Explorer: **libslic3r_gui/BackgroundSlicingProcess.cpp**
 - In source folder: **src/slic3r/GUI/BackgroundSlicingProcess.cpp**
 
-commit: [```7705f61```](https://github.com/apetsiuk/PrusaSlicer/commit/7705f6183c9ef65ad6b85f057e5a298cba6e1c29)
+[GUI/BackgroundSlicingProcess.cpp](https://github.com/prusa3d/PrusaSlicer/blob/e0f7263a4c8d3574ff9ab09b08363be55ef17da3/src/slic3r/GUI/BackgroundSlicingProcess.cpp#L147), commit: [```7705f61```](https://github.com/apetsiuk/PrusaSlicer/commit/7705f6183c9ef65ad6b85f057e5a298cba6e1c29)
+
+**Original:**
+
+![image](https://github.com/apetsiuk/PrusaSlicer/assets/35607411/c2dfb8b3-6484-4f77-83e1-7daa3cbcba55)
+
+**Modified:**
 
 ```
 // This function may one day be merged into the Print, but historically the print was separated
@@ -26,13 +32,5 @@ void BackgroundSlicingProcess::process_fff()
 ...
 
 ```
-
-
-
-[GUI/BackgroundSlicingProcess.cpp](https://github.com/prusa3d/PrusaSlicer/blob/e0f7263a4c8d3574ff9ab09b08363be55ef17da3/src/slic3r/GUI/BackgroundSlicingProcess.cpp#L147)
-
-![image](https://github.com/apetsiuk/PrusaSlicer/assets/35607411/c2dfb8b3-6484-4f77-83e1-7daa3cbcba55)
-
-
 
 
