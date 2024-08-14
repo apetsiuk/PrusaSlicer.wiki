@@ -1,6 +1,6 @@
-## General PrusaSlicer slicing pipeline depending on the 3D printing technology used
+## General PrusaSlicer slicing pipeline
 
-The developed upgrade currently operates with filament extrusion (FFF printer technology) in non-sequential mode.
+Below is a general PrusaSlicer slicing pipeline depending on the 3D printing technology used. The upgrade developed currently works with filament extrusion (FFF printer technology) in non-sequential mode.
 
 ![image](https://github.com/user-attachments/assets/50fa40d7-b4aa-48f9-bede-8453de3cfe2e)
 ![image](https://github.com/user-attachments/assets/58468709-7cff-4add-aa3c-fc15e7afe82c)
