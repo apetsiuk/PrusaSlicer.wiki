@@ -5,10 +5,9 @@
 - [Ch. 3 - **Add a control tab to the GUI**](https://github.com/apetsiuk/PrusaSlicer/wiki/Ch.-3-%E2%80%90-Adding-new-parameters-to-the-GUI)
    - Adding max region intersection
    - Safe batch height
-   - ...
 - [Ch. 4 - **Add a color visualization to the GUI**](https://github.com/apetsiuk/PrusaSlicer/wiki/Ch.-4-%E2%80%90-Add-a-color-visualization-to-the-GUI)
    - Batch colors
-      - Intersection regions
+   - Intersection regions
 - [Ch. 5 - **Update print statistics**](https://github.com/apetsiuk/PrusaSlicer/wiki/Ch.-5-%E2%80%90-Print-Statistics)
 - Ch. 6 - **ITC algorithm**
    - Generation initial printing map (definition of PM itself)
@@ -23,4 +22,6 @@
    - [Ch. 8.2 - **Soluble supports**](https://github.com/apetsiuk/PrusaSlicer/wiki/Ch.-8.2-%E2%80%90-Soluble-supports)
 - [Ch. 9 - **Generate a CSV file with an initial printing map**](https://github.com/apetsiuk/PrusaSlicer/wiki/Ch.-9-%E2%80%90-CSV:-Create-a-.csv-report-with-a-final-printing-map)
 - "TSP" python (add the script to the repository)
+   - ...
+      - ...
 
