@@ -11,7 +11,7 @@ To run the ITC algorithm from the GUI, the following changes need to be made:
 
 **Modified:**
 
-```
+```cpp
 // This function may one day be merged into the Print, but historically the print was separated
 // from the G-code generator.
 void BackgroundSlicingProcess::process_fff()
