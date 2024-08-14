@@ -14,4 +14,9 @@ It is possible to modify the usual multilayer mode of object fabrication by step
 
 **Slicing pipeline of the developed PrusaSlicer**
 
+![image](https://github.com/user-attachments/assets/50fa40d7-b4aa-48f9-bede-8453de3cfe2e)
+![image](https://github.com/user-attachments/assets/58468709-7cff-4add-aa3c-fc15e7afe82c)
+![image](https://github.com/user-attachments/assets/9c80cf63-eb6e-4589-8d1a-47fd66d013d1)
+
+
 
