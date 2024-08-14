@@ -1,6 +1,13 @@
+
+![image](https://github.com/user-attachments/assets/bd17173d-879e-43de-8a32-cd6c0b7ba3e1)
+
+
 ### Print.hpp
 
-```
+<details>
+  <summary>struct PrintStatistics</summary>
+
+  ```cpp
 struct PrintStatistics
 {
     PrintStatistics() { clear(); }
@@ -43,6 +50,22 @@ struct PrintStatistics
 };
 
 ```
+  
+  ### Heading
+  1. Foo
+  2. Bar
+     * Baz
+     * Qux
+
+  ### Some Javascript
+  ```js
+  function logSomething(something) {
+    console.log('Something', something);
+  }
+  ```
+</details>
+
+
 
 ### GCode.cpp
 
