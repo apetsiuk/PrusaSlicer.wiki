@@ -1,4 +1,5 @@
 - [Ch. 1 - **Program flow**](https://github.com/apetsiuk/PrusaSlicer/wiki/Ch.-1-%E2%80%90-Program-flow)
+   - Data flow within the slicing process in the libslic3r library
    - Where to insert the layer batching algorithm?
 - [Ch. 2 - **Run processing from the GUI**](https://github.com/apetsiuk/PrusaSlicer/wiki/Ch.-2-%E2%80%90-GUI:-Start-as-GUI-App)
 - [Ch. 3 - **Add a control tab to the GUI**](https://github.com/apetsiuk/PrusaSlicer/wiki/Ch.-3-%E2%80%90-Adding-new-parameters-to-the-GUI)
