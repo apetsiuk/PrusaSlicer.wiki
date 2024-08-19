@@ -1,6 +1,8 @@
+Updating print statistics is necessary to analyze information about the material used (thread length) and production time (see image below).
 
 ![image](https://github.com/user-attachments/assets/bd17173d-879e-43de-8a32-cd6c0b7ba3e1)
 
+The data structure responsible for printing statistics is located in the _**Print.hpp**_ file.
 
 ### Print.hpp
 
@@ -50,31 +52,22 @@ struct PrintStatistics
 };
 
 ```
-  
-  ### Heading
-  1. Foo
-  2. Bar
-     * Baz
-     * Qux
 
-  ### Some Javascript
-  ```js
-  function logSomething(something) {
-    console.log('Something', something);
-  }
-  ```
 </details>
 
+To update print statistics in PrusaSlicer, it is necessary to modify the _**GCode.cpp**_ file.
 
+<details>
+  <summary>GCode::DoExport::update_print_estimated_stats</summary>
 
 ### GCode.cpp
 
-// free functions called by GCode::_do_export()
+// functions called by GCode::_do_export()
 namespace DoExport {
 
 **952 DoExport::update_print_estimated_stats(m_processor, m_writer.extruders(), print->m_print_statistics);**
 
-```
+```cpp
 static void update_print_estimated_stats(const GCodeProcessor& processor, const std::vector<Extruder>& extruders, PrintStatistics& print_statistics)
     {
         const GCodeProcessorResult& result = processor.get_result();
@@ -109,6 +102,10 @@ static void update_print_estimated_stats(const GCodeProcessor& processor, const 
 
         print_statistics.filament_stats        = result.print_statistics.volumes_per_extruder;
     }
+
+```
+</details>
+
 
 ```
 
