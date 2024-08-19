@@ -1,9 +1,25 @@
+The data structure of the wipe tower is shown in the figure below. Based on the Print object data, the corresponding gcode fragment is generated in the **ToolChangeResult** structure.
 
 ![Screenshot 2023-03-21 012105](https://user-images.githubusercontent.com/35607411/226524955-1cd11992-1812-4523-a624-52f1400f19e4.png)
 
-# void Print::process()
 
+The wipe tower generation depends on the order of the extruders and can be summarized as follows:
+
+```cpp
+// plan tool change
+atc_wipe_tower.plan_toolchange(atc_print_z, atc_wiping_layer_height, atc_old_tool, atc_new_tool, atc_wiping_volume);
+// generate gcode
+output_stream.write(m_wipe_tower->append_tcr(*this, wiping_layer_height, new_tool, print_z));
 ```
+
+Related commit: [```5a5c2d5```](https://github.com/apetsiuk/PrusaSlicer/commit/5a5c2d518fa2c047cccd22a951c9ef3ba452e552)
+
+More details are presented below:
+
+<details>
+  <summary>void Print::process()</summary>
+
+```cpp
 // Print.cpp Slicing process, running at a background thread.
 void Print::process()
 {...
@@ -17,10 +33,13 @@ if (this->set_started(psWipeTower)) {
 }
 ...}
 ```
+</details>
 
-# void Print::_make_wipe_tower()
 
-```
+<details>
+  <summary>void Print::_make_wipe_tower()</summary>
+
+```cpp
 void Print::_make_wipe_tower()
 {
     ...
@@ -38,10 +57,13 @@ void Print::_make_wipe_tower()
     wipe_tower.generate(m_wipe_tower_data.tool_changes);
 }
 ```
+</details>
 
-# void WipeTower::plan_toolchange()
 
-```
+<details>
+  <summary>void WipeTower::plan_toolchange()</summary>
+
+```cpp
 // Appends a toolchange into m_plan and calculates neccessary depth of the corresponding box
 void WipeTower::plan_toolchange(float z_par, float layer_height_par, unsigned int old_tool, unsigned int new_tool, float wipe_volume)
 {
@@ -51,12 +73,14 @@ void WipeTower::plan_toolchange(float z_par, float layer_height_par, unsigned in
     m_plan.back().tool_changes.push_back(...)
 }
 ```
+</details>
 
-WipeTower.hpp: WipeTower.m_plan // Stores information about all layers and toolchanges for the future wipe tower (filled by plan_toolchange(...))
+**WipeTower.hpp:** _WipeTower.m_plan_ stores information about all layers and toolchanges for the future wipe tower (filled by plan_toolchange(...))
 
-## std::vector<WipeTowerInfo> **m_plan**	
+<details>
+  <summary>std::vector m_plan</summary>	
 
-```
+```cpp
 // to store information about tool changes for a given layer
 struct WipeTowerInfo{
     struct ToolChange {
@@ -78,16 +102,17 @@ struct WipeTowerInfo{
     WipeTowerInfo(float z_par, float layer_height_par) : z{z_par}, height{layer_height_par}, depth{0}, extra_spacing{1.f} {}
 }
 ```
+</details>
 
----
+<details>
+  <summary>wipe_tower.generate(m_wipe_tower_data.tool_changes)</summary>	
 
-# wipe_tower.generate(m_wipe_tower_data.tool_changes)
-
-```
+```cpp
 // Processes vector m_plan and calls respective functions to generate G-code for the wipe tower
 // Resulting ToolChangeResults are appended into vector "result"
 void WipeTower::generate(std::vector<std::vector<WipeTower::ToolChangeResult>> &result)
 {
+
 ...
 
 std::vector<WipeTower::ToolChangeResult> layer_result;
@@ -96,6 +121,7 @@ result.emplace_back(std::move(layer_result));
 ...
 }
 ```
+</details>
 
 ### Inserting gcode from WipeTower::ToolChangeResult.gcode
 
@@ -116,8 +142,10 @@ if (printer_technology == ptFFF) {
 }
 ```
 
-**Batched**
-```
+<details>
+  <summary>Batched</summary>
+
+```cpp
 std::string Print::export_batched_gcode(...)
 {
     std::string path = this->output_filepath(path_template);
@@ -136,8 +164,12 @@ this->process_sequential_batched_layers(print, tool_ordering, collect_layers_to_
 this->process_layers(print, tool_ordering, print_object_instances_ordering, layers_to_print, file);
 
 ```
-**Regular**
-```
+</details>
+
+<details>
+  <summary>Regular</summary>
+
+```cpp
 std::string Print::export_gcode(...)
 {
     std::string path = this->output_filepath(path_template);
@@ -154,10 +186,14 @@ this->process_layers(print, tool_ordering, collect_layers_to_print(object), *pri
 // Print all objects with the same print_z together. Sort layers by Z.
 this->process_layers(print, tool_ordering, print_object_instances_ordering, layers_to_print, file);
 ```
+</details>
 
 ### Wipe tower does not work for sequential prints
 
-```
+<details>
+  <summary>Non-sequential mode: Sort layers by Z</summary>
+
+```cpp
 // non-sequential mode: Sort layers by Z.
 // All extrusion moves with the same top layer height are extruded uninterrupted.
 std::vector<std::pair<coordf_t, std::vector<LayerToPrint>>> layers_to_print = collect_layers_to_print(print);
@@ -182,9 +218,13 @@ if (has_wipe_tower && ! layers_to_print.empty()) {
      file.write(m_wipe_tower->finalize(*this));
     }
 ```
+</details>
 
 
-```
+<details>
+  <summary>void GCode::process_layers</summary>
+
+```cpp
 //GCode.cpp
 void GCode::process_layers(
     const Print                                                         &print,
@@ -207,3 +247,4 @@ void GCode::process_layers(
 ...
 }
 ```
+</details>
