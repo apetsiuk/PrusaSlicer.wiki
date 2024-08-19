@@ -1,4 +1,4 @@
-Wipe tower depends on the ordering of extruders, which in turn depends on everything. It also decides what the wipe_into_infill wipe_into_object features will do, and that too depends on many of the settings.
+Both options
 
 ![image](https://user-images.githubusercontent.com/35607411/234876745-9d86a093-7b3c-4662-9593-0f4608d5e618.png)
 
