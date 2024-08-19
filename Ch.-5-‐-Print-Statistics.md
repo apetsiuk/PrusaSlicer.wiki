@@ -2,14 +2,15 @@ Updating print statistics is necessary to analyze information about the material
 
 ![image](https://github.com/user-attachments/assets/bd17173d-879e-43de-8a32-cd6c0b7ba3e1)
 
-The data structure responsible for printing statistics is located in the _**Print.hpp**_ file.
 
 ### Print.hpp
+
+The data structure for printing statistics is in the _**Print.hpp**_ file.
 
 <details>
   <summary>struct PrintStatistics</summary>
 
-  ```cpp
+```cpp
 struct PrintStatistics
 {
     PrintStatistics() { clear(); }
@@ -52,15 +53,18 @@ struct PrintStatistics
 };
 
 ```
-
 </details>
+
+
+### GCode.cpp
 
 To update print statistics in PrusaSlicer, it is necessary to modify the _**GCode.cpp**_ file.
 
 <details>
   <summary>GCode::DoExport::update_print_estimated_stats</summary>
 
-### GCode.cpp
+
+_**GCode.cpp**_
 
 // functions called by GCode::_do_export()
 namespace DoExport {
@@ -102,16 +106,16 @@ static void update_print_estimated_stats(const GCodeProcessor& processor, const 
 
         print_statistics.filament_stats        = result.print_statistics.volumes_per_extruder;
     }
-
 ```
 </details>
 
 
-```
 
-### GCode.cpp
 
-```
+<details>
+  <summary>string update_print_stats_and_format_filament_stats</summary>
+
+```cpp
 // Fill in print_statistics and return formatted string containing filament statistics to be inserted into G-code comment section.
     static std::string update_print_stats_and_format_filament_stats(
         const bool                   has_wipe_tower,
@@ -186,9 +190,4 @@ static void update_print_estimated_stats(const GCodeProcessor& processor, const 
         return filament_stats_string_out;
     }
 ```
-
-
-
-
-
-
+</details>
