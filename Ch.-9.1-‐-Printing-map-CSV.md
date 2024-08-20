@@ -2,12 +2,10 @@ The result of the slicing process (printed map) can be illustrated as a table (s
 
 ![image](https://github.com/user-attachments/assets/6eb4de9f-bbf6-46f9-9050-cbdea52c175e)
 
+<details>
+  <summary>The fabrication map can be created in ...\PrusaSlicer\src\libslic3r\GCode.cpp</summary>
 
-### Where the final fabrication map is created: `...\PrusaSlicer\src\libslic3r\GCode.cpp`.
-
-
-
-```
+```cpp
 void GCode::atc_process_layers(Print& print, const ToolOrdering& tool_ordering, GCodeOutputStream& output_stream)
 {
     bool ATC_soluble_supports = false;
@@ -25,10 +23,13 @@ void GCode::atc_process_layers(Print& print, const ToolOrdering& tool_ordering, 
     std::cout << "********** FINAL MAP ************\n" << std::endl;
     this->ATC_printing_map.display(this->ATC_printing_map.gethead());
 ```
+</details>
 
-### How to export a .csv file?
 
-```
+<details>
+  <summary>CSV file export</summary>
+
+```cpp
 #include <iostream>
 #include <stream>
 
@@ -62,3 +63,7 @@ void GCode::atc_process_layers(Print& print, const ToolOrdering& tool_ordering, 
 
         myfile.close();
 ```
+</details>
+
+
+
