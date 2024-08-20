@@ -160,7 +160,6 @@ std::string GCode::extrude_perimeters(const Print &print, const std::vector<Obje
 
 **Grid | Snug | Organic**
 
-https://user-images.githubusercontent.com/33929324/214853855-d8629369-64a4-4c92-b475-b20193c8f89a.png
 
 
 
