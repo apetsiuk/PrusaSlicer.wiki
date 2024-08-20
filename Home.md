@@ -20,13 +20,14 @@
 - Ch. 8 - **Support processing**
    - [Ch. 8.1 - **Regular supports**](https://github.com/apetsiuk/PrusaSlicer/wiki/Ch.-8.1-%E2%80%90-Supports)
    - [Ch. 8.2 - **Soluble supports**](https://github.com/apetsiuk/PrusaSlicer/wiki/Ch.-8.2-%E2%80%90-Soluble-supports)
-- [Ch. 9 - **Generate a CSV file with an initial printing map**](https://github.com/apetsiuk/PrusaSlicer/wiki/Ch.-9-%E2%80%90-CSV:-Create-a-.csv-report-with-a-final-printing-map)
-- "TSP" python (add the script to the repository)
-   - ...
-      - ...
+- Ch. 9 - **Further fabrication optimization**
+   - [Ch. 9.1 - **Printing map CSV**](https://github.com/apetsiuk/PrusaSlicer/wiki/Ch.-9.1-%E2%80%90-Printing-map-CSV)
+   - [Ch. 9.2 - **Dependency graph optimization**](https://github.com/apetsiuk/PrusaSlicer/wiki/Ch.-9.2-%E2%80%90-Dependency-graph-optimization)
+
 
 ## Added classes and methods
 
 - ...
 - ...
-
+   - ...
+      - ...
