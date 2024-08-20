@@ -155,12 +155,10 @@ std::string GCode::extrude_perimeters(const Print &print, const std::vector<Obje
 ```
 
 
-# const ExtrusionEntityCollection &support_fills
+### const ExtrusionEntityCollection &support_fills
 
 
-## Grid | Snug | Organic
-
-![image](https://github.com/apetsiuk/PrusaSlicer/assets/35607411/5e8a3457-0d5b-4a61-9305-f0435515b9fe)
+**Grid | Snug | Organic**
 
 https://user-images.githubusercontent.com/33929324/214853855-d8629369-64a4-4c92-b475-b20193c8f89a.png
 
