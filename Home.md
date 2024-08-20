@@ -27,7 +27,29 @@
 
 ## Added classes and methods
 
-- ...
+## Slic3r::Print
+
+![image](https://github.com/user-attachments/assets/9e10f693-120c-4c65-8087-96dbd147df0e)
+
+
+`#include <Print.hpp>`
+
+- Public Member Functions
+
+`void                layer_batch_labeling2();`
+
+`std::string         export_batched_gcode(...);`
+
+
+
+
+
+---
+
+
 - ...
    - ...
       - ...
+
+
+
