@@ -1,4 +1,11 @@
+The result of the slicing process (printed map) can be illustrated as a table (see the figure below). This information is used to construct a dependency graph for further production optimization.
+
+![image](https://github.com/user-attachments/assets/6eb4de9f-bbf6-46f9-9050-cbdea52c175e)
+
+
 ### Where the final fabrication map is created: `...\PrusaSlicer\src\libslic3r\GCode.cpp`.
+
+
 
 ```
 void GCode::atc_process_layers(Print& print, const ToolOrdering& tool_ordering, GCodeOutputStream& output_stream)
