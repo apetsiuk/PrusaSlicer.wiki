@@ -33,7 +33,7 @@ bool WipingExtrusions::is_overriddable(const ExtrusionEntityCollection& eec, con
 ```
 </details>
 
-Other control functions in the GCode/ToolOrdering.cpp
+Control functions in the GCode/ToolOrdering.cpp
 
 - mark_wiping_extrusions
 - ensure_perimeters_infills_order
