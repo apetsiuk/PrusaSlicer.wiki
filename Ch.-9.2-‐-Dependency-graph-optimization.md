@@ -6,6 +6,7 @@ Representing the print order (printing map) as a graph allows us to vary optimiz
 
 ![image](https://github.com/user-attachments/assets/185b13f9-de7f-45e1-8d34-d1a735818cdb)
 
+This allows the part to be manufactured in multiple different ways:
 
 ![image](https://github.com/user-attachments/assets/95b93046-8cd1-4eb9-8437-530b59959900)
 
